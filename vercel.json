@@ -8,10 +8,6 @@
     "frontend": {
       "root": "frontend",
       "framework": "nextjs"
-    },
-    "frontend-vite": {
-      "root": "frontend-vite",
-      "framework": "vite"
     }
   },
   "rewrites": [
