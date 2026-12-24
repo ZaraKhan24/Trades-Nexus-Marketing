@@ -1,1 +1,0 @@
-export default function ManageProperties() { return <section className="page-shell"><span className="eyebrow">ESTATEO DASHBOARD</span><h1>Manage properties</h1><p className="muted">Dashboard screen scaffold — connect this view to its API service next.</p></section>; }
