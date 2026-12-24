@@ -121,7 +121,7 @@
 /* Two-Column Layout */
 .tn-properties-layout {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -199,7 +199,7 @@
   color: #ffffff;
 }
 
-/* Results Bar */
+/* Results Bar (Olive Green Count) */
 .tn-properties-page .tn-results-meta,
 .tn-properties-main-section .tn-results-bar,
 .tn-properties-main-section .tn-results-header {
@@ -209,20 +209,21 @@
   flex-wrap: wrap;
   margin-bottom: 18px;
   font-size: 0.9rem;
-  color: #e8e0d5;
+  color: #6b7a3d;
 }
 
 .tn-properties-page .tn-results-meta *,
 .tn-properties-main-section .tn-results-bar *,
 .tn-properties-main-section .tn-results-header * {
-  color: inherit;
+  color: #6b7a3d;
 }
 
 .tn-properties-page .tn-results-meta strong,
 .tn-properties-main-section .tn-results-bar strong,
 .tn-properties-main-section .tn-results-header strong,
 .tn-results-saved strong {
-  color: #e2be84;
+  color: #55642d;
+  font-weight: 700;
 }
 
 .tn-properties-main-section select,
@@ -253,12 +254,18 @@
   color: #e4c38c;
 }
 
-/* Glass Property Grid & Cards */
+/* Glass Property Grid & Wider Cards */
+.tn-properties-results {
+  width: 100%;
+  min-width: 0;
+}
+
 .tn-properties-results .tn-property-grid,
 .tn-properties-results [class*="grid"] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+  width: 100%;
 }
 
 .tn-properties-results .tn-prop-grid--double {
@@ -273,6 +280,8 @@
 
 .tn-properties-results article,
 .tn-properties-results .tn-property-card {
+  width: 100%;
+  max-width: none;
   border-radius: 16px;
   overflow: hidden;
   background: linear-gradient(
@@ -987,180 +996,5 @@
 .tn-pd-save-btn:hover,
 .tn-pd-save-btn.is-saved {
   background: rgba(212, 178, 124, 0.2);
-  color: #d4b27c;
-}
-
-/* Modal & Form */
-.tn-modal-success {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.tn-modal-success h4 {
-  margin: 0;
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 1.2rem;
-  color: #d4b27c;
-}
-
-.tn-modal-success p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #d6cec3;
-}
-
-.tn-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.tn-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.tn-label {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #e6dfd5;
-}
-
-.tn-textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(212, 178, 124, 0.32);
-  background: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  font-size: 0.88rem;
-  font-family: inherit;
-  resize: vertical;
-  outline: none;
-}
-
-.tn-textarea:focus {
-  border-color: #d4b27c;
-}
-
-/* Property Details Responsive */
-@media (max-width: 1024px) {
-  .tn-pd-body-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .tn-pd-specs-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .tn-pd-header {
-    align-items: flex-start;
-  }
-
-  .tn-pd-price-box {
-    text-align: left;
-  }
-
-  .tn-pd-stage {
-    aspect-ratio: 4 / 3;
-    min-height: 220px;
-  }
-
-  .tn-pd-nav-btn {
-    width: 38px;
-    height: 38px;
-    font-size: 1.25rem;
-  }
-
-  .tn-pd-features-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tn-pd-viewing-card {
-    padding: 19px;
-  }
-}
-
-.tn-property-details-page .tn-prop-reviews {
-  margin: 24px auto 0;
-  padding: 22px 24px;
-  border: 1px solid rgba(184, 147, 90, 0.3);
-  border-radius: 14px;
-  background: #fffdf9;
-  color: #18130e;
-  box-shadow: 0 12px 28px rgba(24, 19, 14, 0.08);
-}
-
-.tn-prop-reviews-heading h2 {
-  margin: 0 0 5px;
-  font-family: var(--font-display, Georgia, serif);
-  color: #18130e;
-}
-
-.tn-prop-reviews-heading p {
-  margin: 0 0 18px;
-  color: #6b5c49;
-  font-size: 0.88rem;
-}
-
-.tn-prop-review-list {
-  display: grid;
-  gap: 14px;
-}
-
-.tn-prop-review {
-  padding-top: 14px;
-  border-top: 1px solid rgba(184, 147, 90, 0.22);
-}
-
-.tn-prop-review-meta,
-.tn-prop-review-rating {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.tn-prop-review-meta strong {
-  color: #2a2117;
-}
-
-.tn-prop-review-meta span {
-  color: #7b6f61;
-  font-size: 0.8rem;
-}
-
-.tn-prop-review-rating {
-  justify-content: flex-start;
-  margin-top: 6px;
-  color: #9a6d25;
-}
-
-.tn-prop-review-rating span {
-  color: #6b5c49;
-  font-size: 0.8rem;
-}
-
-.tn-prop-review > p {
-  margin: 8px 0 0;
-  color: #4e4438;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 640px) {
-  .tn-property-details-page .tn-prop-reviews {
-    padding: 18px 16px;
-  }
-
-  .tn-prop-review-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 4px;
-  }
+  color: #e8cb96;
 }
