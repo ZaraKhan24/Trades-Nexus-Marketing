@@ -1,20 +1,8 @@
-
-const PRODUCTION_API_URL = "https://estateo-backend.vercel.app/api";
 const isProduction = process.env.NODE_ENV === "production";
-const DEFAULT_API_URL = isProduction
-  ? PRODUCTION_API_URL
-  : "http://localhost:5000/api";
+const DEFAULT_API_URL = isProduction ? "/api" : "http://localhost:5000/api";
 const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
-const isVercelBackendPreview =
-  isProduction &&
-  /^https:\/\/estateo-backend-[a-z0-9-]+\.vercel\.app(?:\/api)?\/?$/i.test(
-    configuredApiUrl || ""
-  );
-export const API_BASE_URL = (
-  isVercelBackendPreview
-    ? PRODUCTION_API_URL
-    : configuredApiUrl || DEFAULT_API_URL
-).replace(
+
+export const API_BASE_URL = (configuredApiUrl || DEFAULT_API_URL).replace(
   /\/+$/,
   ""
 );
@@ -23,10 +11,12 @@ const TOKEN_KEY = "tn_auth_token";
 const USER_KEY = "tn_auth_user";
 
 export function getAuthToken() {
+  if (typeof window === "undefined") return "";
   return localStorage.getItem(TOKEN_KEY) || "";
 }
 
 export function setAuthToken(token) {
+  if (typeof window === "undefined") return;
   if (token) {
     localStorage.setItem(TOKEN_KEY, token);
   } else {
@@ -35,6 +25,7 @@ export function setAuthToken(token) {
 }
 
 export function getStoredUser() {
+  if (typeof window === "undefined") return null;
   try {
     const raw = localStorage.getItem(USER_KEY);
     return raw ? JSON.parse(raw) : null;
@@ -44,6 +35,7 @@ export function getStoredUser() {
 }
 
 export function setStoredUser(user) {
+  if (typeof window === "undefined") return;
   if (user) {
     localStorage.setItem(USER_KEY, JSON.stringify(user));
   } else {
@@ -52,16 +44,21 @@ export function setStoredUser(user) {
 }
 
 export function clearAuthSession() {
+  if (typeof window === "undefined") return;
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
 }
 
 function buildUrl(endpoint, params) {
-  const cleanEndpoint = endpoint.startsWith("/")
-    ? endpoint
-    : `/${endpoint}`;
+  const cleanEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
+  const fullPath = `${API_BASE_URL}${cleanEndpoint}`;
 
-  const url = new URL(`${API_BASE_URL}${cleanEndpoint}`);
+  const baseOrigin =
+    typeof window !== "undefined" ? window.location.origin : "http://localhost:3000";
+
+  const url = /^https?:\/\//i.test(fullPath)
+    ? new URL(fullPath)
+    : new URL(fullPath, baseOrigin);
 
   const queryParams = params?.params || params;
 
@@ -77,7 +74,9 @@ function buildUrl(endpoint, params) {
     });
   }
 
-  return url.toString();
+  return /^https?:\/\//i.test(fullPath)
+    ? url.toString()
+    : `${url.pathname}${url.search}`;
 }
 
 export async function apiRequest(endpoint, options = {}) {
@@ -101,11 +100,7 @@ export async function apiRequest(endpoint, options = {}) {
   const isFormData =
     typeof FormData !== "undefined" && body instanceof FormData;
 
-  if (
-    !isFormData &&
-    body !== undefined &&
-    !headers["Content-Type"]
-  ) {
+  if (!isFormData && body !== undefined && !headers["Content-Type"]) {
     headers["Content-Type"] = "application/json";
   }
 
@@ -148,8 +143,8 @@ export async function apiRequest(endpoint, options = {}) {
 
     const error = new Error(
       data?.message ||
-      data?.error ||
-      `Request failed with status ${response.status}`
+        data?.error ||
+        `Request failed with status ${response.status}`
     );
 
     error.status = response.status;
@@ -163,38 +158,15 @@ export async function apiRequest(endpoint, options = {}) {
 
 const api = {
   get: (endpoint, params = {}, options = {}) =>
-    apiRequest(endpoint, {
-      ...options,
-      method: "GET",
-      params,
-    }),
-
+    apiRequest(endpoint, { ...options, method: "GET", params }),
   post: (endpoint, body, options = {}) =>
-    apiRequest(endpoint, {
-      ...options,
-      method: "POST",
-      body,
-    }),
-
+    apiRequest(endpoint, { ...options, method: "POST", body }),
   put: (endpoint, body, options = {}) =>
-    apiRequest(endpoint, {
-      ...options,
-      method: "PUT",
-      body,
-    }),
-
+    apiRequest(endpoint, { ...options, method: "PUT", body }),
   patch: (endpoint, body, options = {}) =>
-    apiRequest(endpoint, {
-      ...options,
-      method: "PATCH",
-      body,
-    }),
-
+    apiRequest(endpoint, { ...options, method: "PATCH", body }),
   delete: (endpoint, options = {}) =>
-    apiRequest(endpoint, {
-      ...options,
-      method: "DELETE",
-    }),
+    apiRequest(endpoint, { ...options, method: "DELETE" }),
 };
 
 export default api;
